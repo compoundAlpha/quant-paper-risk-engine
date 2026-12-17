@@ -277,7 +277,7 @@ def test_daily_markdown_ticket_export_public_safe(tmp_path: Path) -> None:
     assert "PAPER_ONLY = True" in text
     assert "SYNTHETIC_DEMO" in text
     assert "C:\\Users" not in text
-    assert os.getlogin() not in text
+    assert (os.environ.get("USER") or os.environ.get("USERNAME") or "") not in text
 
 
 def test_end_to_end_report_and_charts_generation(tmp_path: Path) -> None:
@@ -300,7 +300,7 @@ def test_end_to_end_report_and_charts_generation(tmp_path: Path) -> None:
     assert "figures/drawdown_and_exposure_timeline.png" in rep_text
     assert "C:\\Users" not in rep_text
     assert "/Users/" not in rep_text
-    assert os.getlogin() not in rep_text
+    assert (os.environ.get("USER") or os.environ.get("USERNAME") or "") not in rep_text
 
     for fig_p in out["figures"]:
         p = Path(fig_p)
