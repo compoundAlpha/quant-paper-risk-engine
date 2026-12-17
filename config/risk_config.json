@@ -1,0 +1,28 @@
+{
+  "PAPER_ONLY": true,
+  "data_source": "SYNTHETIC_DEMO",
+  "initial_capital_usd": 100000.0,
+  "daily_hard_stop_pct": -1.0,
+  "weekly_circuit_breaker_pct": -2.0,
+  "rolling_drawdown_deleverage_pct": -2.5,
+  "rolling_dd_window_days": 63,
+  "deleverage_multiplier": 0.5,
+  "max_assets_per_cluster": 3,
+  "transaction_cost_bps": 25.0,
+  "universe_size": 40,
+  "num_clusters": 8,
+  "simulation_days": 504,
+  "warmup_days": 100,
+  "momentum_lookback_days": 20,
+  "top_n_buy": 10,
+  "rank_hold_exit_threshold": 18,
+  "regime_ma_fast": 50,
+  "regime_ma_slow": 100,
+  "regime_confirm_days": 2,
+  "regime_exposures": {
+    "BULL": 1.0,
+    "SIDEWAYS": 0.5,
+    "CRASH": 0.25
+  },
+  "seed": 42
+}
